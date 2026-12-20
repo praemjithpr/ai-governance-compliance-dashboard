@@ -8,12 +8,22 @@ An interactive **AI Governance & Risk-Scoring Prototype** that maps AI/ML and LL
 
 ---
 
+## System Architecture
+
+```mermaid
+flowchart LR
+    A[AI System Metadata<br/>Domain, GenAI Flag, Lineage] --> B[EU AI Act Risk Tier Classifier]
+    C[Control Review Checklist<br/>GOV-01 to MAN-01] --> D[Readiness Scoring Engine]
+    B --> D
+    D --> E[Structured Risk Assessment Summary<br/>JSON Export + Recommendations]
+```
+
 ## Key Capabilities
 
-- **EU AI Act Risk Tier Classifier**: Automatically classifies AI use cases into `Unacceptable Risk`, `High-Risk`, `Limited-Risk (Transparency Obligations)`, or `Minimal-Risk` based on domain and GenAI usage.
-- **NIST AI RMF & ISO/IEC 42001 Control Checklist**: Interactive control-review tracker covering inventory, risk tiering, bias/fairness, guardrail testing, and human-in-the-loop oversight.
+- **EU AI Act Risk Tier Classifier**: Classifies AI use cases into `Unacceptable Risk`, `High-Risk`, `Limited-Risk (Transparency Obligations)`, or `Minimal-Risk` based on application domain and GenAI usage.
+- **NIST AI RMF & ISO/IEC 42001 Control Checklist**: Interactive control-review tracker covering system inventory, risk tiering, bias/fairness evaluation, guardrail testing, and human-in-the-loop oversight.
 - **Data Lineage & Privacy Tracker**: Verifies whether dataset provenance, PII handling, and retention policies are documented.
-- **Structured Risk Assessment Summary**: Exports a clean JSON risk summary for technical and governance reviews.
+- **Structured Risk Assessment Summary**: Exports a clean JSON risk summary with actionable remediation recommendations.
 
 ## Framework Mapping
 
@@ -34,6 +44,7 @@ ai-governance-compliance-dashboard/
 │   └── governance.py       # Risk tiering, control mapping, and summary exporter
 ├── tests/
 │   └── test_governance.py  # Automated pytest unit tests
+├── .gitignore
 ├── app.py                  # Streamlit interactive dashboard
 ├── requirements.txt
 └── README.md
