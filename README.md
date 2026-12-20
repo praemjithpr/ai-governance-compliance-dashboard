@@ -1,33 +1,55 @@
 # AI Governance & Compliance Readiness Dashboard
 
+[![Python](https://img.shields.io/badge/Python-3.11%2B-blue.svg)](https://www.python.org/)
+[![Streamlit](https://img.shields.io/badge/Streamlit-1.32%2B-FF4B4B.svg)](https://streamlit.io/)
+[![EU AI Act](https://img.shields.io/badge/Framework-EU%20AI%20Act%20%7C%20NIST%20AI%20RMF-0d47a1.svg)](#framework-mapping)
+
 An interactive **AI Governance & Risk-Scoring Prototype** that maps AI/ML and LLM application metadata to **EU AI Act** risk tiers, **NIST AI RMF** functions, and **ISO/IEC 42001** control checklists.
 
-## Features
-- **EU AI Act Risk Tier Classifier**: Classifies AI use cases into `Unacceptable`, `High-Risk`, `Limited-Risk`, or `Minimal-Risk` based on domain and human-oversight inputs.
-- **NIST AI RMF & ISO/IEC 42001 Control Checklist**: Interactive control-review tracker across `GOVERN`, `MAP`, `MEASURE`, and `MANAGE`.
-- **Data Lineage & Privacy Tracker**: Logs dataset sources, PII presence, retention policies, and model ownership.
-- **Structured Risk Assessment Summary**: Exports JSON/Markdown risk summaries for technical and governance reviews.
+---
+
+## Key Capabilities
+
+- **EU AI Act Risk Tier Classifier**: Automatically classifies AI use cases into `Unacceptable Risk`, `High-Risk`, `Limited-Risk (Transparency Obligations)`, or `Minimal-Risk` based on domain and GenAI usage.
+- **NIST AI RMF & ISO/IEC 42001 Control Checklist**: Interactive control-review tracker covering inventory, risk tiering, bias/fairness, guardrail testing, and human-in-the-loop oversight.
+- **Data Lineage & Privacy Tracker**: Verifies whether dataset provenance, PII handling, and retention policies are documented.
+- **Structured Risk Assessment Summary**: Exports a clean JSON risk summary for technical and governance reviews.
+
+## Framework Mapping
+
+| Control ID | Framework Alignment | Control Description |
+| :--- | :--- | :--- |
+| `GOV-01` | NIST AI RMF / ISO 42001 | AI System Inventory & Ownership |
+| `MAP-01` | NIST AI RMF / EU AI Act | Intended Use & Risk Tier Classification |
+| `MEA-01` | NIST AI RMF / ISO 42001 | Bias, Fairness & Accuracy Evaluation |
+| `MEA-02` | OWASP LLM / ISO 42001 | Prompt Injection & PII Guardrail Testing |
+| `MAN-01` | EU AI Act / ISO 42001 | Human-in-the-Loop Oversight & Logging |
 
 ## Project Structure
+
 ```text
 ai-governance-compliance-dashboard/
 ├── src/
 │   ├── __init__.py
-│   └── governance.py   # Risk tiering, control mapping, and summary exporter
+│   └── governance.py       # Risk tiering, control mapping, and summary exporter
 ├── tests/
-│   └── test_governance.py
-├── app.py              # Streamlit interactive dashboard
+│   └── test_governance.py  # Automated pytest unit tests
+├── app.py                  # Streamlit interactive dashboard
 ├── requirements.txt
 └── README.md
 ```
 
 ## Quickstart
+
 ```bash
+git clone https://github.com/praemjithpr/ai-governance-compliance-dashboard.git
+cd ai-governance-compliance-dashboard
 pip install -r requirements.txt
 streamlit run app.py
 ```
 
-### Run Automated Tests
+## Running Tests
+
 ```bash
 pytest -v
 ```
